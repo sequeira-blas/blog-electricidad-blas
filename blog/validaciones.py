@@ -1,33 +1,30 @@
 from blog.datos import estados_post
+from blog.modelos import Autor, Post
 
 
 def validar_post(post):
-    """
-    Verifica las reglas de negocio de un post.
-    Retorna una tupla (es_valido, mensaje_error).
-    """
-    campos_requeridos = ["id", "titulo", "contenido", "autor", "tags", "estado"]
+    """Valida una instancia de Post según las reglas del blog."""
+    if not isinstance(post, Post):
+        return False, "El post debe ser una instancia de Post."
 
-    if not isinstance(post, dict):
-        return False, "El post debe ser un diccionario."
+    if post.id is None or not isinstance(post.id, int) or isinstance(post.id, bool):
+        return False, "El 'id' debe ser un entero válido."
 
-    for campo in campos_requeridos:
-        if campo not in post:
-            return False, f"Falta la clave obligatoria: '{campo}'"
-
-    if not isinstance(post["titulo"], str) or not post["titulo"].strip():
+    if not isinstance(post.titulo, str) or not post.titulo.strip():
         return False, "El título no puede estar vacío."
 
-    if not isinstance(post["contenido"], str) or not post["contenido"].strip():
+    if not isinstance(post.contenido, str) or not post.contenido.strip():
         return False, "El contenido no puede estar vacío."
 
-    if not isinstance(post["autor"], dict) or "nombre" not in post["autor"]:
-        return False, "El autor debe ser un diccionario con al menos la clave 'nombre'."
+    if not isinstance(post.autor, Autor) or not post.autor.nombre.strip():
+        return False, "El autor debe ser una instancia de Autor con nombre válido."
 
-    if not isinstance(post["tags"], list):
+    if not isinstance(post.tags, list):
         return False, "El campo 'tags' debe ser una lista."
 
-    if post["estado"] not in estados_post:
-        return False, f"El estado '{post['estado']}' no es válido. Opciones: {estados_post}"
+    if post.estado not in estados_post:
+        return False, f"El estado '{post.estado}' no es válido. Opciones: {estados_post}"
 
     return True, "Post válido"
+
+

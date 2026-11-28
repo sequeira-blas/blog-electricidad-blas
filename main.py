@@ -1,37 +1,58 @@
-from blog.datos import posts
-from blog.menu import mostrar_menu, solicitar_tag_busqueda, solicitar_termino_busqueda
-from blog.operaciones import (
-    buscar_por_titulo,
-    filtrar_por_tag,
-    listar_posts,
-    verificar_todos_los_posts,
+from blog.datos import cargar_posts_json, guardar_posts_json
+from blog.menu import (
+    mostrar_menu,
+    solicitar_datos_nuevo_post,
+    solicitar_tag_busqueda,
+    solicitar_termino_busqueda,
 )
+from blog.modelos import Blog
 
 
 def ejecutar_programa():
-    """Bucle principal de coordinación del sistema."""
+    """Coordina el ciclo principal del blog desde consola."""
+    datos_cargados = cargar_posts_json()
+    blog = Blog.from_dict_list(datos_cargados)
+
     while True:
         try:
             opcion = mostrar_menu()
 
             if opcion == "1":
-                listar_posts(posts)
+                blog.listar_posts()
             elif opcion == "2":
                 termino = solicitar_termino_busqueda()
-                buscar_por_titulo(posts, termino)
+                blog.buscar_por_titulo(termino)
             elif opcion == "3":
                 tag = solicitar_tag_busqueda()
-                filtrar_por_tag(posts, tag)
+                blog.filtrar_por_tag(tag)
             elif opcion == "4":
-                verificar_todos_los_posts(posts)
+                datos_post = solicitar_datos_nuevo_post()
+                creado, mensaje, _ = blog.crear_post(
+                    titulo=datos_post["titulo"],
+                    contenido=datos_post["contenido"],
+                    autor=datos_post["autor"],
+                    tags=datos_post["tags"],
+                    estado=datos_post["estado"],
+                )
+                print(mensaje)
+                if creado:
+                    ok_save, msg_save = guardar_posts_json(blog.to_dict_list())
+                    print(msg_save if ok_save else f"[ERROR] {msg_save}")
             elif opcion == "5":
-                print("\nGracias por utilizar el programa. ¡Hasta pronto!")
+                blog.validar_todos()
+            elif opcion == "6":
+                ok_save, msg_save = guardar_posts_json(blog.to_dict_list())
+                print(msg_save)
+            elif opcion == "7":
+                ok_save, msg_save = guardar_posts_json(blog.to_dict_list())
+                print(msg_save)
+                print("¡Hasta pronto!")
                 break
             else:
-                print("Opción inválida. Por favor, seleccione una opción del 1 al 5.")
+                print("Opción inválida. Elegí una opción del 1 al 7.")
 
-        except Exception as e:
-            print(f"\n[ERROR INESPERADO]: Ocurrió un error en el sistema: {e}")
+        except Exception as error:
+            print(f"\n[ERROR INESPERADO]: {error}")
 
 
 if __name__ == "__main__":

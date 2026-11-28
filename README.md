@@ -1,6 +1,7 @@
-# Blog de Electricidad Automotor (CLI)
+Markdown
+# Blog de Electricidad Automotor (CLI + POO + JSON)
 
-Aplicación de consola en Python para consultar, buscar, filtrar y validar publicaciones técnicas sobre electricidad automotor (burros de arranque, alternadores y baterías).
+Aplicación de consola en Python para gestionar, validar, buscar, filtrar y crear publicaciones técnicas sobre electricidad automotor, con persistencia en archivo JSON.
 
 ## Cómo ejecutarlo
 

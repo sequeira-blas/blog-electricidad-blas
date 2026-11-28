@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "titulo": "Primeros pasos con Burros de arranque",
+    "contenido": "Desarme y partes de Burros de arranque",
+    "autor": {
+      "nombre": "Blas Sequeira",
+      "bio": "Electricista automotor",
+      "especialidad": "Burros de arranque y Alternadores",
+      "redes_sociales": [
+        "@blas_seq",
+        "@blas_94"
+      ]
+    },
+    "tags": [
+      "Burros de arranque",
+      "Principiantes"
+    ],
+    "estado": "publicado"
+  },
+  {
+    "id": 2,
+    "titulo": "Qué es un Alternador",
+    "contenido": "Desarme y partes de alternador",
+    "autor": {
+      "nombre": "Blas Sequeira",
+      "bio": "Electricista automotor",
+      "especialidad": "Burros de arranque y Alternadores",
+      "redes_sociales": [
+        "@blas_seq",
+        "@blas_94"
+      ]
+    },
+    "tags": [
+      "Burros de arranque",
+      "Alternadores",
+      "Bateria"
+    ],
+    "estado": "borrador"
+  },
+  {
+    "id": 3,
+    "titulo": "Organizando valores de carga Bateria",
+    "contenido": "Revision de carga de bateria",
+    "autor": {
+      "nombre": "Blas Sequeira",
+      "bio": "Electricista automotor",
+      "especialidad": "Burros de arranque y Alternadores",
+      "redes_sociales": [
+        "@blas_seq",
+        "@blas_94"
+      ]
+    },
+    "tags": [
+      "Burros de arranque",
+      "Bateria"
+    ],
+    "estado": "archivado"
+  },
+  {
+    "id": 4,
+    "titulo": "",
+    "contenido": "Prueba de error en validación",
+    "autor": "Blas Sequeira",
+    "tags": [],
+    "estado": "invalido"
+  }
+]
